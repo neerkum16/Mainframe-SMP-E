@@ -97,7 +97,25 @@ Labs: M03-L01 (Define the target zone libraries and DDDEFs), M03-L02 (Run the JC
 
 ## Module 4: ACCEPT Processing
 
-Not yet built (13 sub-topics).
+Article: `articles/04-accept-processing.md` - status: draft - sources last verified: not yet
+
+| # | Curriculum sub-topic | Article section | Diagrams | Code files | Inline blocks |
+|---|---|---|---|---|---|
+| 1 | Function installation methods | Function installation methods | 1 | 2 | 0 |
+| 2 | Distribution Zone definition entry | Distribution Zone definition entry | 1 | 0 | 0 |
+| 3 | DZONE entry example | DZONE entry example | 0 | 2 | 0 |
+| 4 | Distribution Zone DDDEF entries | Distribution Zone DDDEF entries | 0 | 1 | 0 |
+| 5 | Distribution Zone DDDEF entry example | Distribution Zone DDDEF entry example | 0 | 2 | 0 |
+| 6 | ACCEPT processing | ACCEPT processing | 1 | 0 | 0 |
+| 7 | Concatenating macro libraries for assemblies | Concatenating macro libraries for assemblies | 1 | 0 | 1 |
+| 8 | The ACCEPT command | The ACCEPT command | 0 | 2 | 2 |
+| 9 | Distribution Zone SYSMOD entry example | Distribution Zone SYSMOD entry example | 0 | 1 | 0 |
+| 10 | Distribution Zone MAC and SRC element entries | Distribution Zone MAC and SRC element entries | 0 | 0 | 0 |
+| 11 | Distribution Zone MOD and DATA element entries | Distribution Zone MOD and DATA element entries | 0 | 0 | 0 |
+| 12 | Sysmod installation via the SMP/E dialogs | Sysmod installation via the SMP/E dialogs | 1 | 0 | 0 |
+| 13 | SMP/E dialogs - sysmod management options | SMP/E dialogs - sysmod management options | 0 | 0 | 0 |
+
+Labs: M04-L01 (Define the DLB1 zone entry and its DDDEFs), M04-L02 (Read ACCEPT CHECK refusals), M04-L03 (ACCEPT CHECK and ACCEPT a function), M04-L04 (ACCEPT a PTF and test what RESTORE can still do), M04-L05 (Inspect the DLB1 SYSMOD and element entries), M04-L06 (Accept a PTF with its prerequisite using GROUP), M04-L07 (Run an ACCEPT CHECK from the SMP/E dialogs)
 
 ## Module 5: Product Maintenance
 

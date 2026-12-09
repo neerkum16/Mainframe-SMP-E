@@ -110,6 +110,7 @@ Body:
 | `SMPESCAN` | Module 1 | Scan SMPOUT for GIM messages, severity counts, highest return code |
 | `SMPEMCS` | Module 2 | Pre-check an MCS member: statement periods, 7-character IDs, `++VER` present |
 | `SMPEJCLN` | Module 3 | Pre-check JCLIN input (JCL or a `++JCLIN` section) and preview the ASSEM, MOD, LMOD and DLIB entries it is expected to create |
+| `SMPEDDCK` | Module 4 | Check a `LIST DDDEF` listing for the DDDEFs an APPLY or ACCEPT needs in a zone |
 | `SMPEHOLD` | Module 5 | Extract error and system holds from REPORT output |
 | `SMPEPREQ` | Module 5 | Summarize unresolved prerequisite and requisite conditions |
 

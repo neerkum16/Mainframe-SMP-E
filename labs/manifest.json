@@ -628,5 +628,195 @@
     "verified_on": null,
     "verified_by": null,
     "zos_release": null
+  },
+  {
+    "path": "labs/m04/jcl/M04L01-BACKUP4.jcl",
+    "kind": "jcl",
+    "member": "BACKUP4",
+    "lab": "M04-L01",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m04/jcl/M04L01-RESTOR4.jcl",
+    "kind": "jcl",
+    "member": "RESTOR4",
+    "lab": "M04-L01",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m04/jcl/M04L01-DZRUN.jcl",
+    "kind": "jcl",
+    "member": "DZRUN",
+    "lab": "M04-L01",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m04/jcl/M04L01-LISTDZ.jcl",
+    "kind": "jcl",
+    "member": "LISTDZ",
+    "lab": "M04-L01",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m04/jcl/M04L02-ACCCHK.jcl",
+    "kind": "jcl",
+    "member": "ACCCHK",
+    "lab": "M04-L02",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m04/jcl/M04L03-ACCFCHK.jcl",
+    "kind": "jcl",
+    "member": "ACCFCHK",
+    "lab": "M04-L03",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m04/jcl/M04L03-ACCFUNC.jcl",
+    "kind": "jcl",
+    "member": "ACCFUNC",
+    "lab": "M04-L03",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m04/jcl/M04L04-ACCPCHK.jcl",
+    "kind": "jcl",
+    "member": "ACCPCHK",
+    "lab": "M04-L04",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m04/jcl/M04L04-ACCPTF.jcl",
+    "kind": "jcl",
+    "member": "ACCPTF",
+    "lab": "M04-L04",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m04/jcl/M04L04-RSTCHK.jcl",
+    "kind": "jcl",
+    "member": "RSTCHK",
+    "lab": "M04-L04",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m04/jcl/M04L05-LISTACC.jcl",
+    "kind": "jcl",
+    "member": "LISTACC",
+    "lab": "M04-L05",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m04/jcl/M04L06-RCVAPP4.jcl",
+    "kind": "jcl",
+    "member": "RCVAPP4",
+    "lab": "M04-L06",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m04/jcl/M04L06-ACCGRP.jcl",
+    "kind": "jcl",
+    "member": "ACCGRP",
+    "lab": "M04-L06",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m04/jcl/M04L06-ACCGO.jcl",
+    "kind": "jcl",
+    "member": "ACCGO",
+    "lab": "M04-L06",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m04/mcs/UA00020.mcs",
+    "kind": "mcs",
+    "member": "UA00020",
+    "lab": null,
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m04/mcs/UA00021.mcs",
+    "kind": "mcs",
+    "member": "UA00021",
+    "lab": null,
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m04/uclin/M04L01-DZONE.smpcntl",
+    "kind": "smpcntl",
+    "member": "DZONE",
+    "lab": "M04-L01",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m04/uclin/M04L01-DZDDDEF.smpcntl",
+    "kind": "smpcntl",
+    "member": "DZDDDEF",
+    "lab": "M04-L01",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "rexx/SMPEDDCK.rexx",
+    "kind": "rexx",
+    "member": "SMPEDDCK",
+    "lab": null,
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
   }
 ]
