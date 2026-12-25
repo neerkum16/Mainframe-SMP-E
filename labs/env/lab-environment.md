@@ -34,12 +34,14 @@ All labs use one shared environment, created by Module 1 lab M01-L01.
 | `SMPE.LAB.AXYZMOD`, `AXYZDATA` | PDSE, FB 80 (distribution libraries) | `M03L01-ALLOCLIB` |
 | `SMPE.LAB.XYZOBJ` | PDS, FB 80 (object text read through `TXLIB`) | `M03L01-ALLOCLIB` |
 | `SMPE.LAB.*.BKUP` | Backup copies of the CSI, `SMPSCDS`, `SMPPTS` and four target libraries | `M03L01-BACKUP` |
+| `SMPE.LAB.*.BKUP4` | Backup copies of the CSI, `SMPPTS`, `SMPSCDS` and the four distribution libraries (`AXYZMAC`, `AXYZSRC`, `AXYZMOD`, `AXYZDATA`) | `M04L01-BACKUP4` (restored by `M04L01-RESTOR4`) |
+| `SMPE.LAB.*.BKUP5` | Backup copies of the CSI, `SMPPTS`, `SMPSCDS`, the four target libraries (`SXYZMAC`, `SXYZSRC`, `SXYZLOAD`, `SXYZDATA`) and the distribution libraries | `M05L01-BACKUP5` (restored by `M05L01-RESTOR5`) |
 | `SMPE.LAB.SMPTLIB*` | Created by SMP/E at RECEIVE (prefix set by OPTIONS `DSPREFIX`) | SMP/E |
 | `SMPE.LAB.SMPLOG`, `SMPLOGA` | Sequential | Allocate to site standards (not created by the lab jobs) |
 
 ## Zones and DDDEFs
 
-Zones are defined by `labs/m01/uclin/M01L01-ZONES.smpcntl`. DDDEFs are added by `labs/m01/jcl/M01L01-DDDEFS.jcl`. Work-file DDDEFs (`SMPWRK1` to `SMPWRK6`, `SYSUT1` to `SYSUT4`) are added in Module 2 by `labs/m02/uclin/M02L01-WORKDD.smpcntl`; they are needed before any RECEIVE, APPLY or ACCEPT job runs. Target zone DDDEFs for Module 3 (libraries, `SMPLTS`, `MACLIB`, `MODGEN` and the `SYSLIB` concatenation) are added by `labs/m03/uclin/M03L01-TZDDDEF.smpcntl`; `SXYZDATX` is intentionally left without a DDDEF for M03-L07.
+Zones are defined by `labs/m01/uclin/M01L01-ZONES.smpcntl`. DDDEFs are added by `labs/m01/jcl/M01L01-DDDEFS.jcl`. Work-file DDDEFs (`SMPWRK1` to `SMPWRK6`, `SYSUT1` to `SYSUT4`) are added in Module 2 by `labs/m02/uclin/M02L01-WORKDD.smpcntl`; they are needed before any RECEIVE, APPLY or ACCEPT job runs. Target zone DDDEFs for Module 3 (libraries, `SMPLTS`, `MACLIB`, `MODGEN` and the `SYSLIB` concatenation) are added by `labs/m03/uclin/M03L01-TZDDDEF.smpcntl`; `SXYZDATX` is intentionally left without a DDDEF for M03-L07. Module 4 adds `ACCJCLIN` to the `DLB1` zone entry (`labs/m04/uclin/M04L01-DZONE.smpcntl`) and seven DDDEFs to `DLB1` (`AXYZMOD`, `AXYZDATA`, `SMPSCDS`, `SMPSTS`, `MACLIB`, `MODGEN` and `SYSLIB` with `CONCAT(MACLIB,MODGEN,AXYZMAC)`) from `labs/m04/uclin/M04L01-DZDDDEF.smpcntl`, which makes 20 DDDEFs in `DLB1` in all (3 from Module 1, 10 from Module 2, 7 from Module 4).
 
 ## Shared procedure
 
@@ -48,3 +50,9 @@ Zones are defined by `labs/m01/uclin/M01L01-ZONES.smpcntl`. DDDEFs are added by 
 ## Reset
 
 To rebuild the environment, delete the data sets above and rerun M01-L01. Later modules add zones and entries to the same CSI; they state in their own prerequisites what must be reset.
+
+Module 5 allocates no data sets other than the `BKUP5` copies. It adds elements through SYSMODs: `XYZMAC3` (`UA00030`), `XYZMAC5` (`UA00036`), `XYZMAC6` (`UA00037`, not installed at the end of the module), `XYZMAC8` (`UA00038`), `XYZSRC3` (`UA00034`) and `XYZSRC4` (`UA00035`), and it changes `XYZMAC1` through `UA00032` and `UA00033`. The SYSMOD packages in `labs/m05/mcs` (`UA00030` to `UA00038`) go to `SMPE.LAB.SMPPTFIN` and the three HOLDDATA members (`HOLDM05`, `HOLDM05E`, `HOLDM05R`) to `SMPE.LAB.HOLDDATA`, under the member names shown in the file names. `UA00036` and `UA00037` are functions with the `UA` prefix, because `NPRE` is valid only in functions. No zone or DDDEF changes are made. Module 5 uses `UA00030` to `UA00038` and the source ID `LABM05`; `UA00039` is unused and `UA00040` to `UA00049` are left for Module 6.
+
+The Module 5 restore job `M05L01-RESTOR5` replaces `M03L01-RESTORE` and `M04L01-RESTOR4` as the rollback for Module 5 labs. Do not use the older jobs: they restore the CSI as it was in Modules 3 and 4, which no longer matches the libraries.
+
+At the end of Module 5, `TGT1` has `UA00002`, `UA00003`, `UA00030`, `UA00032`, `UA00034`, `UA00035`, `UA00036` and `UA00038` applied. `UA00033`, `UA00004` and `UA00037` are received and not applied. `UA00031` is rejected. Nothing new is accepted, except `UA00001` if `M05L01-ACCUA1` was needed.

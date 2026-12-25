@@ -119,7 +119,43 @@ Labs: M04-L01 (Define the DLB1 zone entry and its DDDEFs), M04-L02 (Read ACCEPT 
 
 ## Module 5: Product Maintenance
 
-Not yet built (31 sub-topics).
+Article: `articles/05-product-maintenance.md` - status: draft - sources last verified: not yet
+
+| # | Curriculum sub-topic | Article section | Diagrams | Code files | Inline blocks |
+|---|---|---|---|---|---|
+| 1 | Product maintenance (service) | Product maintenance (service) | 1 | 0 | 0 |
+| 2 | Product maintenance sysmods | Product maintenance sysmods | 0 | 0 | 0 |
+| 3 | Product maintenance sysmod naming convention | Product maintenance sysmod naming convention | 0 | 0 | 0 |
+| 4 | Product maintenance +++VER statement | Product maintenance ++VER statement | 0 | 1 | 0 |
+| 5 | Updating MAC and SRC elements | Updating MAC and SRC elements | 1 | 2 | 0 |
+| 6 | Updating MOD (and LMOD) elements | Updating MOD (and LMOD) elements | 1 | 0 | 0 |
+| 7 | Sysmod relationships | Sysmod relationships | 1 | 0 | 0 |
+| 8 | The prerequisite relationship | The prerequisite relationship | 0 | 0 | 0 |
+| 9 | The requisite relationship | The requisite relationship | 0 | 1 | 0 |
+| 10 | The supersede relationship | The supersede relationship | 1 | 0 | 0 |
+| 11 | The negative prerequisite relationship | The negative prerequisite relationship | 0 | 2 | 0 |
+| 12 | TZONE sysmod entries – examples | TZONE sysmod entries – examples | 0 | 0 | 0 |
+| 13 | Related APPLY command parameters | Related APPLY command parameters | 0 | 0 | 1 |
+| 14 | Element service level | Element service level | 0 | 0 | 0 |
+| 15 | Tracking the service level of an element | Tracking the service level of an element | 0 | 1 | 0 |
+| 16 | Element entries - service level | Element entries - service level | 0 | 0 | 0 |
+| 17 | Exception sysmods | Exception sysmods | 0 | 1 | 0 |
+| 18 | Resolving error holds | Resolving error holds | 1 | 2 | 0 |
+| 19 | Resolving system holds | Resolving system holds | 0 | 2 | 0 |
+| 20 | The RELEASE MCS statement | The RELEASE MCS statement | 0 | 3 | 0 |
+| 21 | Maintenance exposure | Maintenance exposure | 0 | 0 | 0 |
+| 22 | The REPORT ERROR SYSMODS command | The REPORT ERROR SYSMODS command | 0 | 2 | 0 |
+| 23 | Sysmod regression | Sysmod regression | 1 | 2 | 0 |
+| 24 | Sysmod construction rules | Sysmod construction rules | 0 | 0 | 0 |
+| 25 | Managing regression | Managing regression | 0 | 1 | 0 |
+| 26 | Restore processing | Restore processing | 1 | 0 | 0 |
+| 27 | Concatenating macro libraries for assemblies | Concatenating macro libraries for assemblies | 0 | 0 | 0 |
+| 28 | The RESTORE command | The RESTORE command | 0 | 2 | 0 |
+| 29 | Sysmod relationships and restore | Sysmod relationships and restore | 0 | 0 | 0 |
+| 30 | Reject processing | Reject processing | 0 | 0 | 0 |
+| 31 | The REJECT command | The REJECT command | 0 | 1 | 0 |
+
+Labs: M05-L01 (Back up the environment and confirm the entry state), M05-L02 (Receive the Module 5 SYSMODs and holds), M05-L03 (Resolve the USER and SYSTEM holds), M05-L04 (Resolve the ERROR hold with a fixing PTF), M05-L05 (Release a USER hold with ++RELEASE), M05-L06 (Check prerequisite and requisite conditions), M05-L07 (Run REPORT ERRSYSMODS), M05-L08 (Detect a regression and apply the fix), M05-L09 (Track the service level of XYZMAC1 and apply a ++MACUPD), M05-L10 (Apply a requisite pair and test a negative prerequisite), M05-L11 (RESTORE applied SYSMODs and REJECT received ones)
 
 ## Module 6: Additional SMP/E Features
 

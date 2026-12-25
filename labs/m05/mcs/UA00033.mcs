@@ -1,0 +1,7 @@
+++PTF(UA00033) .
+++VER(Z038) FMID(HXYZ110) PRE(UA00032) .
+++MACUPD(XYZMAC1) DISTLIB(AXYZMAC) .
+./ CHANGE NAME=XYZMAC1
+&NAME.4  DC    CL8'PTF33'                                               00000060
+&NAME.5  DC    CL8'PTF33B'                                              00000065
+./ ENDUP
