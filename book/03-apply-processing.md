@@ -38,7 +38,7 @@ Sections listed under `unverified_topics` in this article's front matter describ
 Two carry-overs from earlier modules affect this one:
 
 - The `GLOBALZONE` entry created in M01-L01 carries `FMID(HXYZ110)`. Its effect on RECEIVE of `JXYZ112` (which names `FMID(HXYZ110)`) is unconfirmed. M03-L03 troubleshooting covers the symptom.
-- M01-L01 defines `DDDEF(SMPLTS)` in `DLB1`, not in `TGT1`. APPLY uses `SMPLTS` for CALLLIBS processing, so this module adds it to `TGT1`. Review it when Module 6 covers CALLLIBS.
+- M01-L01 defines `DDDEF(SMPLTS)` in `DLB1`, not in `TGT1`. APPLY uses `SMPLTS` for CALLLIBS processing, so this module adds it to `TGT1`. Module 6 reviews it and gives `TGT1` and `TGT2` their own `SMPLTS` data sets.
 
 ---
 
@@ -51,7 +51,7 @@ Installation methods, as far as this module goes:
 | Method | Covered in |
 |---|---|
 | RECEIVE, APPLY, ACCEPT run by you with SMP/E commands | Modules 2 to 4; this module is the APPLY step |
-| Products delivered already installed or with generated jobs (ServerPac, CustomPac, CBPDO) | Module 7 |
+| IBM delivery offerings (ServerPac, CBPDO and others) | Module 7 |
 
 With the RECEIVE-APPLY-ACCEPT method the User's Guide describes the APPLY step as three jobs: receive any additional HOLDDATA, run APPLY CHECK, then run APPLY. Apply the function, its PTFs and its requisites in one APPLY command where you can, so that SMP/E sees the whole set.
 
@@ -256,7 +256,7 @@ Allocate the new libraries before you define their DDDEFs:
 //            DSNTYPE=LIBRARY,RECFM=FB,LRECL=80,BLKSIZE=0
 //AXYZMOD  DD DSN=SMPE.LAB.AXYZMOD,DISP=(NEW,CATLG),
 //            UNIT=SYSDA,VOL=SER=&VOL,SPACE=(TRK,(5,5,10)),
-//            DSNTYPE=LIBRARY,RECFM=FB,LRECL=80,BLKSIZE=0
+//            DSNTYPE=LIBRARY,RECFM=U,BLKSIZE=32760
 //AXYZDATA DD DSN=SMPE.LAB.AXYZDATA,DISP=(NEW,CATLG),
 //            UNIT=SYSDA,VOL=SER=&VOL,SPACE=(TRK,(5,5,10)),
 //            DSNTYPE=LIBRARY,RECFM=FB,LRECL=80,BLKSIZE=0

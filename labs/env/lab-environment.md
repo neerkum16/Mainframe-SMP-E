@@ -19,7 +19,8 @@ All labs use one shared environment, created by Module 1 lab M01-L01.
 | Data set | Organization | Created by |
 |---|---|---|
 | `SMPE.LAB.CSI` | VSAM KSDS | `labs/m01/jcl/M01L01-ALLOCCSI.jcl` |
-| `SMPE.LAB.SMPPTS`, `SMPSCDS`, `SMPMTS`, `SMPSTS`, `SMPLTS` | PDSE | `labs/m01/jcl/M01L01-ALLOCLIB.jcl` |
+| `SMPE.LAB.SMPPTS`, `SMPSCDS`, `SMPMTS`, `SMPSTS` | PDSE, FB 80 | `labs/m01/jcl/M01L01-ALLOCLIB.jcl` |
+| `SMPE.LAB.SMPLTS` | PDSE, RECFM U | `M01L01-ALLOCLIB` |
 | `SMPE.LAB.SXYZMAC`, `SXYZSRC` | PDSE (target libraries) | `M01L01-ALLOCLIB` |
 | `SMPE.LAB.AXYZMAC`, `AXYZSRC` | PDSE (distribution libraries) | `M01L01-ALLOCLIB` |
 | `SMPE.LAB.SMPPTFIN` | PDS, FB 80 (SYSMOD packages) | `M01L01-ALLOCLIB` |
@@ -31,7 +32,8 @@ All labs use one shared environment, created by Module 1 lab M01-L01.
 | `SMPE.LAB.RELFILE.HXYZ120.F1` | PDS, FB 80 (relative file for function HXYZ120) | `M02L01-ALLOCRF` |
 | `SMPE.LAB.SXYZLOAD` | PDSE, RECFM U (target module library) | `M03L01-ALLOCLIB` |
 | `SMPE.LAB.SXYZDATA`, `SXYZDATX` | PDSE, FB 80 (target data libraries; `SXYZDATX` has no DDDEF until M03-L07) | `M03L01-ALLOCLIB` |
-| `SMPE.LAB.AXYZMOD`, `AXYZDATA` | PDSE, FB 80 (distribution libraries) | `M03L01-ALLOCLIB` |
+| `SMPE.LAB.AXYZMOD` | PDSE, RECFM U (distribution module library) | `M03L01-ALLOCLIB` |
+| `SMPE.LAB.AXYZDATA` | PDSE, FB 80 (distribution data library) | `M03L01-ALLOCLIB` |
 | `SMPE.LAB.XYZOBJ` | PDS, FB 80 (object text read through `TXLIB`) | `M03L01-ALLOCLIB` |
 | `SMPE.LAB.*.BKUP` | Backup copies of the CSI, `SMPSCDS`, `SMPPTS` and four target libraries | `M03L01-BACKUP` |
 | `SMPE.LAB.*.BKUP4` | Backup copies of the CSI, `SMPPTS`, `SMPSCDS` and the four distribution libraries (`AXYZMAC`, `AXYZSRC`, `AXYZMOD`, `AXYZDATA`) | `M04L01-BACKUP4` (restored by `M04L01-RESTOR4`) |
@@ -43,7 +45,7 @@ All labs use one shared environment, created by Module 1 lab M01-L01.
 | `SMPE.LAB.XYZCSL` | PDSE, RECFM U (synthetic callable library, not managed by SMP/E) | `M06L01-ALLOC6` |
 | `SMPE.LAB.OBJ6`, `OBJ6B` | PDS, FB 80 (object text read through `TXLIB`) | `M06L01-ALLOC6` |
 | `SMPE.LAB.ZEXP6` | Sequential VB (zone export) | `M06L09-ZONEEXP` |
-| `SMPE.LAB.*.BKUP6` | Backup copies of the CSI, `SMPPTS`, the SMP/E, target and distribution libraries of Modules 1 to 6 | `M06L01-BACKUP6` (restored by `M06L01-RESTOR6`) |
+| `SMPE.LAB.*.BKUP6` | Backup copies of the CSI, `SMPPTS`, the SMP/E, target and distribution libraries of Modules 1 to 6 (not `SXYZDATX`, which no lab writes to, or the original `SMPLTS`) | `M06L01-BACKUP6` (restored by `M06L01-RESTOR6`) |
 | `SMPE.LAB.*.BKUP7` | Backup copies of the CSI, `SMPPTS`, the SMP/E, target and distribution libraries of all modules, including `SXYZDATX` and `SMPLTS` | `M07L01-BACKUP7` (restored by `M07L01-RESTOR7`) |
 | `SMPE.LAB.SMPTLIB*` | Created by SMP/E at RECEIVE (prefix set by OPTIONS `DSPREFIX`) | SMP/E |
 | `SMPE.LAB.SMPLOG`, `SMPLOGA` | Sequential | Allocate to site standards (not created by the lab jobs) |

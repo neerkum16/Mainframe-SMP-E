@@ -569,7 +569,7 @@ An exception SYSMOD is a SYSMOD that SMP/E will not install without an explicit 
 | ERROR | A known problem with the SYSMOD (for example a PE or HIPER APAR) | `BYPASS(HOLDERROR)` | Installing the SYSMOD that fixes the APAR, or bypassing |
 | SYSTEM | The SYSMOD needs action before, during or after install | `BYPASS(HOLDSYSTEM)` | Doing the action, then bypassing with the reason ID |
 | USER | A hold the installation placed itself | `BYPASS(HOLDUSER)` | Whoever placed it |
-| FIXCAT | The SYSMOD belongs to a fix category (Module 7) | `BYPASS(HOLDFIXCAT)` | The category's resolving SYSMODs |
+| FIXCAT | An APAR in a fix category applies to the SYSMOD (Module 7) | `BYPASS(HOLDFIXCAT)` | Installing the SYSMOD that resolves the APAR |
 
 RECEIVE does not stop at an exception SYSMOD. It records the holds and lists the SYSMODs in the RECEIVE exception SYSMOD data report. APPLY and ACCEPT enforce the holds; resolving them is Module 5.
 

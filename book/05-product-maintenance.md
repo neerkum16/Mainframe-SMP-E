@@ -546,7 +546,7 @@ The element lists in the `SYSMOD` entries give you the reverse view: starting fr
 
 ## Exception sysmods
 
-An exception SYSMOD is held back from normal installation because it has a hold. SMP/E marks it in the global zone through HOLDDATA and reports it in the `SMPOUT` of APPLY. The three categories (Module 2) and what each needs:
+An exception SYSMOD is held back from normal installation because it has a hold. SMP/E marks it in the global zone through HOLDDATA and reports it in the `SMPOUT` of APPLY. The three categories this module works with and what each needs (the fourth, FIXCAT, is in Module 7):
 
 | Category | Meaning | Cleared by | Lab |
 |---|---|---|---|
@@ -554,7 +554,7 @@ An exception SYSMOD is held back from normal installation because it has a hold.
 | `SYSTEM` | An action you must do first (IPL, install an exit) | `BYPASS(HOLDSYSTEM(reason))` after you did the action | M05-L03 |
 | `ERROR` | A known problem the SYSMOD causes | A PTF that fixes it and supersedes or matches the reason ID, or `BYPASS(HOLDERROR(apar))` | M05-L04 |
 
-An exception SYSMOD is not a failed SYSMOD. It is an unapplied one that SMP/E refuses until you resolve its hold. HOLDDATA arrives by `RECEIVE HOLDDATA` or inside the SYSMOD as `++HOLD`. A `++RELEASE` removes a hold only in SMPHOLD data and does not touch a `++HOLD` coded inside the SYSMOD.
+An exception SYSMOD is not a failed SYSMOD. It is an unapplied one that SMP/E refuses until you resolve its hold. HOLDDATA arrives by `RECEIVE HOLDDATA` or inside the SYSMOD as `++HOLD`. A `++RELEASE` is supplied only in SMPHOLD data, and it does not remove a hold from a `++HOLD` coded inside the SYSMOD.
 
 `SMPEHOLD` extracts hold words with SYSMOD IDs from a saved report. Use it on the CHECK output of M05-L03 to see the three exception SYSMODs at once:
 

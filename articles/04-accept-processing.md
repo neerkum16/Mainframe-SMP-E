@@ -143,7 +143,7 @@ ACCEPT is the last step of the RECEIVE, APPLY, ACCEPT method. It installs the se
 |---|---|
 | RECEIVE, APPLY, ACCEPT run by you with SMP/E commands | Modules 2 to 4; this module is the ACCEPT step |
 | Apply and accept in one job, as in M01-L02 | This module explains why that removes your chance to test |
-| Products delivered already installed or with generated jobs (ServerPac, CustomPac, CBPDO) | Module 7 |
+| IBM delivery offerings (ServerPac, CBPDO and others) | Module 7 |
 
 ```mermaid
 flowchart LR
@@ -455,7 +455,7 @@ The same ACCEPT creates the module and data entries in `DLB1`.
 
 The DATA entry layout matches the Reference as summarized in Module 3 (`DISTLIB` is required; `FMID`, `RMID`). Which entries inline JCLIN creates in a distribution zone, and whether a distribution zone holds an LMOD entry for the link-edit step, were not confirmed for this article. Compare the `LIST ASSEM`, `LIST DLIB` and `LIST MOD` output and record the difference from `TGT1`.
 
-`AXYZMOD` is expected to contain member `XYZMOD1`, copied from the `XYZOBJ` text library. `AXYZDATA` is expected to contain `XYZPARM`: `LEVEL=1.1.2` and `OPTION=BASE` after M04-L03, with `PTF=UA00010` after M04-L04, and `PTF=UA00021` after M04-L06.
+`AXYZMOD` is expected to contain member `XYZMOD1`, link-edited from the object text in the `XYZOBJ` library. `AXYZDATA` is expected to contain `XYZPARM`: `LEVEL=1.1.2` and `OPTION=BASE` after M04-L03, with `PTF=UA00010` after M04-L04, and `PTF=UA00021` after M04-L06.
 
 If the entries show `LASTUPD` `JCLIN` for the ASSEM and DLIB entries and a SYSMOD ID for the elements, the inline JCLIN was processed. If there are no ASSEM or DLIB entries, check `ACCJCLIN` with `LIST DLIBZONE`.
 

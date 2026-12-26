@@ -58,9 +58,7 @@ Carry-overs, not fixed here:
 - Module 4: the `SYSLIB` order on ACCEPT, the entries JCLIN creates in `DLB1`, whether `DLB1` needs `SXYZ*` DDDEFs, and whether `ACCEPT CHECK` catches a missing `TXLIB` DD.
 - Module 5: whether `SUP(AXYZ001)` alone resolves the ERROR hold; `./ ENDUP` and sequence numbers in `++MACUPD`; `RESTORE` over an applied, not accepted predecessor; whether `REJECT` refuses applied SYSMODs by default; one-sided enforcement of `NPRE`; the `COND=(4,LT,CHK.SMP)` form; and the sections "Maintenance exposure", "Sysmod regression", "Sysmod construction rules", "Managing regression", "Updating MOD (and LMOD) elements" and "TZONE sysmod entries", which rest on unconfirmed text.
 - `labs/expected/` is empty and no manifest entry is verified.
-- Found while building Module 6: M01-L01 allocates `SMPE.LAB.SMPLTS` as FB 80, but `SMPLTS` holds load modules. Module 6 allocates `SMPLTS6` with RECFM U and repoints the `TGT1` DDDEF.
-- Found while building Module 6: `M01L01-ALLOCCSI` does not load `SYS1.MACLIB(GIMZPOOL)` into the new CSI, which IBM requires when a CSI is initialized.
-- Found while building Module 6: M03-L01 allocates `AXYZMOD` as FB 80, although distribution libraries for modules normally hold load modules. Check what M04 `ACCEPT` put there.
+- `M01-L01` now allocates `SMPLTS` as a load library and primes the new CSI with `GIMZPOOL`, and `M03-L01` allocates `AXYZMOD` as a load library. An environment built with the earlier jobs must be rebuilt from `M01-L01`. Module 6 still gives each target zone its own `SMPLTS` data set.
 
 ### Unverified details
 

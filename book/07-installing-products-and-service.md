@@ -122,12 +122,12 @@ None of these job shapes has been run. Capture the results in `labs/expected/`.
 | `RECEIVE ORDER` (SMP/E Internet Service Retrieval) | PTFs and HOLDDATA ordered and downloaded by an SMP/E job | Service only | SMP/E | Current |
 | ESO (Expanded Service Option) | Service packaged by installed product | Service only | SMP/E | Older term; see below |
 
-Points that correct or extend the Module 1 table:
+Points behind the delivery table:
 
-- ServerPac is delivered only as a z/OSMF portable software instance. The CustomPac Dialog install was removed on 10 July 2022, so Module 1's "dialog-driven install (shipped with its own CSIs)" describes the old method. z/OS 3.2 planning material also makes package signature verification mandatory for these downloads; follow it.
+- ServerPac is delivered only as a z/OSMF portable software instance. The CustomPac Dialog install, which older material describes, was removed on 10 July 2022. z/OS 3.2 planning material also makes package signature verification mandatory for these downloads; follow it.
 - ServerPac arrives with service integrated. IBM's z/OS planning book says the HIPER and PE fixes added up to the day the order is built are applied but not accepted. CBPDO service is not integrated.
 - CBPDO and ServerPac for z/OS are entitled with the licence.
-- ESO: an older IBM ordering page lists it as an order type, and z/VM pages still use it. The current z/OS pages read for this module describe individual PTF and APAR orders, RSU and `RECEIVE ORDER`. Do not plan around ESO for z/OS without confirming that Shopz still offers it. Module 1 calls it a single-product tape; that was not confirmed.
+- ESO: an older IBM ordering page lists it as an order type, and z/VM pages still use it. The current z/OS pages read for this module describe individual PTF and APAR orders, RSU and `RECEIVE ORDER`. Do not plan around ESO for z/OS without confirming that Shopz still offers it. Older material calls it a single-product tape; that was not confirmed.
 - Delivery over the internet or on physical media depends on the offering and country.
 
 ### Ordering with RECEIVE ORDER
@@ -311,7 +311,7 @@ The lab HOLDDATA (two FIXCAT holds and one SYSTEM hold):
 
 ### Unverified details
 
-The invented categories have not been run through SMP/E. Whether `++RELEASE` applies to a FIXCAT hold was not confirmed.
+The invented categories have not been run through SMP/E. `++RELEASE` accepts `FIXCAT` as a category (Module 5); releasing a FIXCAT hold was not tried.
 
 ## Fix Categories
 
@@ -1139,7 +1139,7 @@ Expected result: both jobs end with return code 0 (the `DELETE` statements of a 
 
 Verification: save the `STATE7` output to `labs/expected/M07L01-STATE7.txt`. If a SYSMOD differs from the table, stop and resolve it before M07-L02.
 
-Troubleshooting: a missing data set in the backup means an earlier allocation was skipped. An incomplete backup is not a rollback. The backup covers `SXYZDATX` and the original `SMPLTS`, which the Module 6 backup does not list or no longer uses.
+Troubleshooting: a missing data set in the backup means an earlier allocation was skipped. An incomplete backup is not a rollback. The backup also covers `SXYZDATX` and the original `SMPLTS`, which the Module 6 backup does not include.
 
 Rollback: none; the lab changes nothing but the backup copies.
 

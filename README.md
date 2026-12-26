@@ -45,4 +45,4 @@ python tools/build.py
 
 ## Source material
 
-IBM documentation on ibm.com/docs is the primary source. `host_on_demand_contents.md` is client material and is not part of this repository.
+IBM documentation on ibm.com/docs is the primary source.

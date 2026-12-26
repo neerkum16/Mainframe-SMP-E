@@ -144,7 +144,7 @@ Key terms:
 Practical consequences:
 
 - A fix is not installed against "the product" but against an FMID.
-- Uninstalling a product means deleting its function SYSMOD's elements; SMP/E does this through RESTORE of the function (target) and library cleanup, not a single "uninstall" command.
+- There is no single "uninstall" command. A function is removed when another function that names it on `++VER DELETE` is installed (Module 3); `RESTORE` can back out a function only while it is not accepted.
 
 ---
 
@@ -191,11 +191,12 @@ How IBM delivers (details in Module 7):
 
 | Delivery | Content | Install method |
 |---|---|---|
-| ServerPac | Complete, pre-installed z/OS or subsystem with the SMP/E zones and installation jobs | Dialog-driven install (shipped with its own CSIs) |
-| CBPDO | Products and service, no pre-install | RECEIVE-APPLY-ACCEPT |
-| ESO | Single-product tape (Expanded Service Option) | RECEIVE-APPLY-ACCEPT |
+| ServerPac | z/OS or a subsystem as a z/OSMF portable software instance, with service integrated | z/OSMF |
+| CBPDO | Products and service, not integrated | RECEIVE-APPLY-ACCEPT |
 | RSU | Recommended Service Upgrade, a tested service level | RECEIVE-APPLY-ACCEPT |
-| Internet | `RECEIVE ORDER`, retrieved from IBM servers | RECEIVE-APPLY-ACCEPT |
+| Individual PTFs and APARs | The fixes you name | RECEIVE-APPLY-ACCEPT |
+| `RECEIVE ORDER` | PTFs and HOLDDATA retrieved from IBM servers | RECEIVE-APPLY-ACCEPT |
+| ESO | Older term (Expanded Service Option), service only; see Module 7 | RECEIVE-APPLY-ACCEPT |
 
 ```mermaid
 flowchart TD
@@ -260,8 +261,8 @@ Relationships a SYSMOD can declare (full treatment in Module 5):
 | Requisite | `REQ` | The named SYSMOD must also be installed (any order) |
 | Conditional requisite | `++IF` | Requirement only applies if another FMID is installed |
 | Supersede | `SUP` | This SYSMOD replaces the named one |
-| Negative prerequisite | `NPRE` | The named SYSMOD must not be installed |
-| Hold | `++HOLD` | Special processing or known error; blocks install until resolved |
+| Negative prerequisite | `NPRE` | The named function must not be installed (functions only) |
+| Hold | `++HOLD` | Special processing, known error or fix category; blocks install until resolved (a fix category hold only when that category is selected) |
 
 ---
 
@@ -274,9 +275,9 @@ The SMP/E database is a set of data sets, each with a defined role.
 | CSI | `SMPCSI` | VSAM KSDS | Zones and their entries: global, target, distribution |
 | PTS | `SMPPTS` | PDSE or PDS | Primary SYSMOD store: MCS and element text of received SYSMODs |
 | SCDS | `SMPSCDS` | PDS/PDSE | Save control data set: backup of target-zone entries made during APPLY, used by RESTORE |
-| MTS | `SMPMTS` | PDS/PDSE | Macro temporary store: copies of macros replaced or updated by APPLY |
-| STS | `SMPSTS` | PDS/PDSE | Source temporary store: copies of source elements installed by APPLY |
-| LTS | `SMPLTS` | PDS/PDSE | Load module temporary store: used for load modules that need relinking after ACCEPT-time changes |
+| MTS | `SMPMTS` | PDS/PDSE | Macro temporary store: macros installed by APPLY that have no other target macro library |
+| STS | `SMPSTS` | PDS/PDSE | Source temporary store: source installed by APPLY that has no other target source library |
+| LTS | `SMPLTS` | PDS/PDSE, load library | Load module temporary store: base versions of load modules that use `CALLLIBS` (Module 6) |
 | LOG | `SMPLOG`, `SMPLOGA` | Sequential | Record of commands and updates |
 | SMPTLIB | `SMPTLIB` | PDS/PDSE | Temporary libraries holding RELFILE text from RECEIVE |
 | Work files | `SMPWRK1`-`SMPWRK6` | Temporary | Scratch space |
@@ -360,7 +361,7 @@ APPLY SELECT(UA00001) CHECK .
 APPLY SELECT(UA00001) .
 ```
 
-Test in production, then:
+Test the applied change, then:
 
 ```
 SET BDY(DLB1) .
@@ -479,7 +480,7 @@ Design factors:
 - Catalog: aliases and catalog placement are part of the design; consider a user catalog for SMP/E data sets.
 - Reorganization: CSIs need periodic reorganization to reclaim space.
 
-Allocation of a CSI (IDCAMS). The values follow the pattern in the User's Guide section on allocating a CSI; confirm the control interval sizes and space against the current guide.
+Allocation of a CSI (IDCAMS). The values follow the pattern in the User's Guide section on allocating a CSI; confirm the control interval sizes and space against the current guide. A new CSI must also be primed with the ZPOOL record, `GIMZPOOL` in `SYS1.MACLIB`; the second step of the job does this.
 
 <!-- include: labs/m01/jcl/M01L01-ALLOCCSI.jcl -->
 
