@@ -182,4 +182,22 @@ Labs: M06-L01 (Back up the environment and confirm the entry state), M06-L02 (Bu
 
 ## Module 7: Installing Products and Service
 
-Not yet built (13 sub-topics).
+Article: `articles/07-installing-products-and-service.md` - status: draft - sources last verified: not yet
+
+| # | Curriculum sub-topic | Article section | Diagrams | Code files | Inline blocks |
+|---|---|---|---|---|---|
+| 1 | Reporting problems to the vendor | Reporting problems to the vendor | 1 | 0 | 0 |
+| 2 | Preparing for installation | Preparing for installation | 1 | 0 | 0 |
+| 3 | Installing maintenance | Installing maintenance | 1 | 0 | 0 |
+| 4 | Product delivery mechanisms used by IBM | Product delivery mechanisms used by IBM | 0 | 1 | 0 |
+| 5 | CustomPac service | CustomPac service | 0 | 0 | 0 |
+| 6 | The Recommended Service Upgrade | The Recommended Service Upgrade | 0 | 0 | 1 |
+| 7 | ShopzSeries | ShopzSeries | 0 | 0 | 0 |
+| 8 | PSP buckets | PSP buckets | 0 | 0 | 0 |
+| 9 | HOLD FIXCAT | HOLD FIXCAT | 0 | 1 | 1 |
+| 10 | Fix Categories | Fix Categories | 0 | 0 | 1 |
+| 11 | Receiving FIXCAT HOLDS | Receiving FIXCAT HOLDS | 1 | 0 | 0 |
+| 12 | APPLY / ACCEPT FIXCAT operand | APPLY / ACCEPT FIXCAT operand | 0 | 0 | 1 |
+| 13 | REPORT MISSINGFIX command | REPORT MISSINGFIX command | 1 | 0 | 1 |
+
+Labs: M07-L01 (Back up the environment and confirm the entry state), M07-L02 (Receive the Module 7 service and HOLDDATA), M07-L03 (Run one maintenance cycle), M07-L04 (Find and install a missing fix), M07-L05 (Use the FIXCAT operand on APPLY and ACCEPT), M07-L06 (Collect the evidence for a problem report)

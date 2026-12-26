@@ -44,6 +44,7 @@ All labs use one shared environment, created by Module 1 lab M01-L01.
 | `SMPE.LAB.OBJ6`, `OBJ6B` | PDS, FB 80 (object text read through `TXLIB`) | `M06L01-ALLOC6` |
 | `SMPE.LAB.ZEXP6` | Sequential VB (zone export) | `M06L09-ZONEEXP` |
 | `SMPE.LAB.*.BKUP6` | Backup copies of the CSI, `SMPPTS`, the SMP/E, target and distribution libraries of Modules 1 to 6 | `M06L01-BACKUP6` (restored by `M06L01-RESTOR6`) |
+| `SMPE.LAB.*.BKUP7` | Backup copies of the CSI, `SMPPTS`, the SMP/E, target and distribution libraries of all modules, including `SXYZDATX` and `SMPLTS` | `M07L01-BACKUP7` (restored by `M07L01-RESTOR7`) |
 | `SMPE.LAB.SMPTLIB*` | Created by SMP/E at RECEIVE (prefix set by OPTIONS `DSPREFIX`) | SMP/E |
 | `SMPE.LAB.SMPLOG`, `SMPLOGA` | Sequential | Allocate to site standards (not created by the lab jobs) |
 
@@ -72,3 +73,13 @@ Module 5 allocates no data sets other than the `BKUP5` copies. It adds elements 
 The Module 5 restore job `M05L01-RESTOR5` replaces `M03L01-RESTORE` and `M04L01-RESTOR4` as the rollback for Module 5 labs. Do not use the older jobs: they restore the CSI as it was in Modules 3 and 4, which no longer matches the libraries.
 
 At the end of Module 5, `TGT1` has `UA00002`, `UA00003`, `UA00030`, `UA00032`, `UA00034`, `UA00035`, `UA00036` and `UA00038` applied. `UA00033`, `UA00004` and `UA00037` are received and not applied. `UA00031` is rejected. Nothing new is accepted, except `UA00001` if `M05L01-ACCUA1` was needed.
+
+## Module 7
+
+Module 7 allocates no data sets other than the `BKUP7` copies, adds no zones and changes no DDDEFs or `OPTIONS`. `M07L01-BACKUP7` and `M07L01-RESTOR7` are the only backup and restore pair for Module 7; the Module 3 to 6 restore jobs are stale.
+
+The SYSMOD packages `UA00050` to `UA00053` in `labs/m07/mcs` go to `SMPE.LAB.SMPPTFIN` and `HOLDM07` to `SMPE.LAB.HOLDDATA`. They add macros `XYZM7A` to `XYZM7D` under `HXYZ110`, use source ID `LABM07`, and define two synthetic FIXCAT holds (APARs `AXYZ007` and `AXYZ008`, categories `XYZLAB.*`) and one SYSTEM hold. `UA00054` to `UA00059` are unused.
+
+Expected state at the end of Module 7: the Module 6 state plus `UA00050` to `UA00053` applied in `TGT1`. Nothing is accepted. `UA00033`, `UA00004` and `UA00037` remain received and not applied.
+
+`labs/m07/jcl/M07-RCVORDR.jcl` is a `RECEIVE ORDER` template. It is not part of any lab: it needs an IBM customer number, a certificate and network access.
