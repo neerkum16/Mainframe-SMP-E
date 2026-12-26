@@ -36,12 +36,28 @@ All labs use one shared environment, created by Module 1 lab M01-L01.
 | `SMPE.LAB.*.BKUP` | Backup copies of the CSI, `SMPSCDS`, `SMPPTS` and four target libraries | `M03L01-BACKUP` |
 | `SMPE.LAB.*.BKUP4` | Backup copies of the CSI, `SMPPTS`, `SMPSCDS` and the four distribution libraries (`AXYZMAC`, `AXYZSRC`, `AXYZMOD`, `AXYZDATA`) | `M04L01-BACKUP4` (restored by `M04L01-RESTOR4`) |
 | `SMPE.LAB.*.BKUP5` | Backup copies of the CSI, `SMPPTS`, `SMPSCDS`, the four target libraries (`SXYZMAC`, `SXYZSRC`, `SXYZLOAD`, `SXYZDATA`) and the distribution libraries | `M05L01-BACKUP5` (restored by `M05L01-RESTOR5`) |
+| `SMPE.LAB.SMPLTS6`, `SMPLTS2` | PDSE, RECFM U (`SMPLTS` for `TGT1` and `TGT2`) | `M06L01-ALLOC6` |
+| `SMPE.LAB.SMPSCDS2`, `SMPMTS2`, `SMPSTS2` | PDSE, FB 80 (SMP/E data sets of `TGT2`) | `M06L01-ALLOC6` |
+| `SMPE.LAB.SABCMAC`, `AABCMAC`, `SDEFMAC`, `ADEFMAC` | PDSE, FB 80 (macro libraries of ABC and DEF) | `M06L01-ALLOC6` |
+| `SMPE.LAB.SABCLOAD`, `AABCMOD`, `SDEFLOAD`, `ADEFMOD` | PDSE, RECFM U (module libraries of ABC and DEF) | `M06L01-ALLOC6` |
+| `SMPE.LAB.XYZCSL` | PDSE, RECFM U (synthetic callable library, not managed by SMP/E) | `M06L01-ALLOC6` |
+| `SMPE.LAB.OBJ6`, `OBJ6B` | PDS, FB 80 (object text read through `TXLIB`) | `M06L01-ALLOC6` |
+| `SMPE.LAB.ZEXP6` | Sequential VB (zone export) | `M06L09-ZONEEXP` |
+| `SMPE.LAB.*.BKUP6` | Backup copies of the CSI, `SMPPTS`, the SMP/E, target and distribution libraries of Modules 1 to 6 | `M06L01-BACKUP6` (restored by `M06L01-RESTOR6`) |
 | `SMPE.LAB.SMPTLIB*` | Created by SMP/E at RECEIVE (prefix set by OPTIONS `DSPREFIX`) | SMP/E |
 | `SMPE.LAB.SMPLOG`, `SMPLOGA` | Sequential | Allocate to site standards (not created by the lab jobs) |
 
 ## Zones and DDDEFs
 
 Zones are defined by `labs/m01/uclin/M01L01-ZONES.smpcntl`. DDDEFs are added by `labs/m01/jcl/M01L01-DDDEFS.jcl`. Work-file DDDEFs (`SMPWRK1` to `SMPWRK6`, `SYSUT1` to `SYSUT4`) are added in Module 2 by `labs/m02/uclin/M02L01-WORKDD.smpcntl`; they are needed before any RECEIVE, APPLY or ACCEPT job runs. Target zone DDDEFs for Module 3 (libraries, `SMPLTS`, `MACLIB`, `MODGEN` and the `SYSLIB` concatenation) are added by `labs/m03/uclin/M03L01-TZDDDEF.smpcntl`; `SXYZDATX` is intentionally left without a DDDEF for M03-L07. Module 4 adds `ACCJCLIN` to the `DLB1` zone entry (`labs/m04/uclin/M04L01-DZONE.smpcntl`) and seven DDDEFs to `DLB1` (`AXYZMOD`, `AXYZDATA`, `SMPSCDS`, `SMPSTS`, `MACLIB`, `MODGEN` and `SYSLIB` with `CONCAT(MACLIB,MODGEN,AXYZMAC)`) from `labs/m04/uclin/M04L01-DZDDDEF.smpcntl`, which makes 20 DDDEFs in `DLB1` in all (3 from Module 1, 10 from Module 2, 7 from Module 4).
+
+## Module 6
+
+Module 6 adds target zone `TGT2` and distribution zone `DLB2` to `SMPE.LAB.CSI`, and zone set `ZSET6` (`TGT1`, `TGT2`), with `labs/m06/uclin/M06L02-ZONES6.smpcntl`. `labs/m06/uclin/M06L02-DDDEF6.smpcntl` adds DDDEFs `SABCMAC`, `SABCLOAD`, `AABCMAC`, `AABCMOD` and `XYZCSL` to `TGT1`, repoints the `TGT1` `SMPLTS` DDDEF to `SMPE.LAB.SMPLTS6`, adds the SMP/E, DEF and work-file DDDEFs to `TGT2`, and adds `ADEFMAC` and `ADEFMOD` to `DLB2`. Module 6 jobs choose the zone with `SET BDY` in `SMPCNTL`.
+
+The lab installs `HABC100` in `TGT1` and `HDEF100` in `TGT2`, and uses `UA00040` to `UA00046` with source ID `LABM06`. Nothing is accepted. `M06L01-RESTOR6` is the only rollback for Module 6; the Module 3, 4 and 5 restore jobs are stale. `RESTOR6` does not delete `SMPE.LAB.ZEXP6`.
+
+Expected state at the end of Module 6: `TGT1` has the Module 5 SYSMODs plus `HABC100`, `UA00040` to `UA00044` and `UA00046` applied; `TGT2` has `HDEF100` and `UA00045` applied; `DEFLMOD1` is tied to `TGT1` by `LINK MODULE`; `TGT3` and `TGT4` do not exist.
 
 ## Shared procedure
 

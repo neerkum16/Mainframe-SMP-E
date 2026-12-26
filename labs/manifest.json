@@ -1238,5 +1238,435 @@
     "verified_on": null,
     "verified_by": null,
     "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L01-ALLOC6.jcl",
+    "kind": "jcl",
+    "member": "ALLOC6",
+    "lab": "M06-L01",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L01-BACKUP6.jcl",
+    "kind": "jcl",
+    "member": "BACKUP6",
+    "lab": "M06-L01",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L01-RESTOR6.jcl",
+    "kind": "jcl",
+    "member": "RESTOR6",
+    "lab": "M06-L01",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L01-STATE6.jcl",
+    "kind": "jcl",
+    "member": "STATE6",
+    "lab": "M06-L01",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/uclin/M06L02-ZONES6.smpcntl",
+    "kind": "smpcntl",
+    "member": "ZONES6",
+    "lab": "M06-L02",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/uclin/M06L02-DDDEF6.smpcntl",
+    "kind": "smpcntl",
+    "member": "DDDEF6",
+    "lab": "M06-L02",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L02-UCL6.jcl",
+    "kind": "jcl",
+    "member": "UCL6",
+    "lab": "M06-L02",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L02-BLDOBJ6.jcl",
+    "kind": "jcl",
+    "member": "BLDOBJ6",
+    "lab": "M06-L02",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L02-RCVM06.jcl",
+    "kind": "jcl",
+    "member": "RCVM06",
+    "lab": "M06-L02",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/mcs/HABC100.mcs",
+    "kind": "mcs",
+    "member": "HABC100",
+    "lab": "M06-L02",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/mcs/HDEF100.mcs",
+    "kind": "mcs",
+    "member": "HDEF100",
+    "lab": "M06-L02",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/mcs/UA00040.mcs",
+    "kind": "mcs",
+    "member": "UA00040",
+    "lab": "M06-L04",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/mcs/UA00041.mcs",
+    "kind": "mcs",
+    "member": "UA00041",
+    "lab": "M06-L04",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/mcs/UA00042.mcs",
+    "kind": "mcs",
+    "member": "UA00042",
+    "lab": "M06-L04",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/mcs/UA00043.mcs",
+    "kind": "mcs",
+    "member": "UA00043",
+    "lab": "M06-L04",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/mcs/UA00044.mcs",
+    "kind": "mcs",
+    "member": "UA00044",
+    "lab": "M06-L06",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/mcs/UA00045.mcs",
+    "kind": "mcs",
+    "member": "UA00045",
+    "lab": "M06-L07",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/mcs/UA00046.mcs",
+    "kind": "mcs",
+    "member": "UA00046",
+    "lab": "M06-L08",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/mcs/PRODABC.mcs",
+    "kind": "mcs",
+    "member": "PRODABC",
+    "lab": "M06-L02",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L03-LISTPRD.jcl",
+    "kind": "jcl",
+    "member": "LISTPRD",
+    "lab": "M06-L03",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L04-APPIF42.jcl",
+    "kind": "jcl",
+    "member": "APPIF42",
+    "lab": "M06-L04",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L04-CIFCHK.jcl",
+    "kind": "jcl",
+    "member": "CIFCHK",
+    "lab": "M06-L04",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L04-INSTABC.jcl",
+    "kind": "jcl",
+    "member": "INSTABC",
+    "lab": "M06-L04",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L04-APPIF40.jcl",
+    "kind": "jcl",
+    "member": "APPIF40",
+    "lab": "M06-L04",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L05-LISTLMD.jcl",
+    "kind": "jcl",
+    "member": "LISTLMD",
+    "lab": "M06-L05",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L05-LINKLMD.jcl",
+    "kind": "jcl",
+    "member": "LINKLMD",
+    "lab": "M06-L05",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L06-HANDLK6.jcl",
+    "kind": "jcl",
+    "member": "HANDLK6",
+    "lab": "M06-L06",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L06-APPUA44.jcl",
+    "kind": "jcl",
+    "member": "APPUA44",
+    "lab": "M06-L06",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L06-DUMPMOD.jcl",
+    "kind": "jcl",
+    "member": "DUMPMOD",
+    "lab": "M06-L06",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L07-INSTDEF.jcl",
+    "kind": "jcl",
+    "member": "INSTDEF",
+    "lab": "M06-L07",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L07-XZRPT.jcl",
+    "kind": "jcl",
+    "member": "XZRPT",
+    "lab": "M06-L07",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L07-XZAPP.jcl",
+    "kind": "jcl",
+    "member": "XZAPP",
+    "lab": "M06-L07",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L08-HANDLK7.jcl",
+    "kind": "jcl",
+    "member": "HANDLK7",
+    "lab": "M06-L08",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L08-LINKMOD.jcl",
+    "kind": "jcl",
+    "member": "LINKMOD",
+    "lab": "M06-L08",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L08-APPUA46.jcl",
+    "kind": "jcl",
+    "member": "APPUA46",
+    "lab": "M06-L08",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L08-DUMPXZ.jcl",
+    "kind": "jcl",
+    "member": "DUMPXZ",
+    "lab": "M06-L08",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L09-ZONEEXP.jcl",
+    "kind": "jcl",
+    "member": "ZONEEXP",
+    "lab": "M06-L09",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L09-ZONEIMP.jcl",
+    "kind": "jcl",
+    "member": "ZONEIMP",
+    "lab": "M06-L09",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L09-ZONEREN.jcl",
+    "kind": "jcl",
+    "member": "ZONEREN",
+    "lab": "M06-L09",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L09-ZONEDEL.jcl",
+    "kind": "jcl",
+    "member": "ZONEDEL",
+    "lab": "M06-L09",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L10-JOBCARD6.jcl",
+    "kind": "jcl",
+    "member": "JOBCARD6",
+    "lab": "M06-L10",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L10-GENER6.jcl",
+    "kind": "jcl",
+    "member": "GENER6",
+    "lab": "M06-L10",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
+  },
+  {
+    "path": "labs/m06/jcl/M06L10-CLEAN6.jcl",
+    "kind": "jcl",
+    "member": "CLEAN6",
+    "lab": "M06-L10",
+    "verified": false,
+    "verified_on": null,
+    "verified_by": null,
+    "zos_release": null
   }
 ]

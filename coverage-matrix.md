@@ -159,7 +159,26 @@ Labs: M05-L01 (Back up the environment and confirm the entry state), M05-L02 (Re
 
 ## Module 6: Additional SMP/E Features
 
-Not yet built (14 sub-topics).
+Article: `articles/06-additional-features.md` - status: draft - sources last verified: not yet
+
+| # | Curriculum sub-topic | Article section | Diagrams | Code files | Inline blocks |
+|---|---|---|---|---|---|
+| 1 | The conditional requisite relationship | The conditional requisite relationship | 1 | 0 | 1 |
+| 2 | The REPORT CROSSZONE command | The REPORT CROSSZONE command | 0 | 0 | 1 |
+| 3 | Cross product 'borrowing' - the problem, the solution | Cross product 'borrowing' - the problem, the solution | 1 | 0 | 0 |
+| 4 | Cross zone 'borrowing' - the problem, the solution | Cross zone 'borrowing' - the problem, the solution | 1 | 0 | 1 |
+| 5 | Callable services support | Callable services support | 0 | 0 | 0 |
+| 6 | Processing SYS1B in JCLIN | Processing SYS1B in JCLIN | 0 | 0 | 0 |
+| 7 | CALLLIBS in LMOD element entries | CALLLIBS in LMOD element entries | 0 | 0 | 0 |
+| 8 | Installing LMODs that use CALLLIBS | Installing LMODs that use CALLLIBS | 1 | 0 | 0 |
+| 9 | The zone management commands | The zone management commands | 0 | 0 | 0 |
+| 10 | Installing SYSGEN and SMP/E products | Installing SYSGEN and SMP/E products | 0 | 0 | 0 |
+| 11 | The GENERATE command | The GENERATE command | 0 | 0 | 1 |
+| 12 | The CLEANUP command | The CLEANUP command | 0 | 0 | 1 |
+| 13 | Descriptive MCS statements | Descriptive MCS statements | 0 | 1 | 0 |
+| 14 | Product and feature entries | Product and feature entries | 0 | 0 | 1 |
+
+Labs: M06-L01 (Back up the environment and confirm the entry state), M06-L02 (Build the Module 6 environment and receive the SYSMODs), M06-L03 (List the product and feature entries), M06-L04 (Resolve conditional requisites), M06-L05 (Read CALLLIBS and relink with LINK LMODS), M06-L06 (Cross-product borrowing), M06-L07 (Install a product in TGT2 and run REPORT CROSSZONE), M06-L08 (Cross-zone borrowing), M06-L09 (Export, import, rename and delete a zone), M06-L10 (Run GENERATE and CLEANUP)
 
 ## Module 7: Installing Products and Service
 
